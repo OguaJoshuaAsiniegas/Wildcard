@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bros Website</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Garamond, serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("https://wallpapercat.com/w/full/1/e/1/607773-1920x1080-desktop-full-hd-sports-car-wallpaper.jpg") no-repeat center center/cover;
+    }
+
+    #brosContainer {
+  display: flex;
+  flex-wrap: wrap;     /* allow wrapping */
+  justify-content: center;
+  gap: 20px;           /* spacing between cards */
+  padding: 20px;
+}
+
+.card {
+  flex: 1 1 250px;     /* grow/shrink with a minimum width */
+  max-width: 300px;    /* prevents being too wide */
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+    /* Login page */
+    .login-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 340px;
+    }
+
+    .login-container img {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: Garamond, serif;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: Garamond, serif;
+    }
+
+    .login-container button:hover {
+      background: #555;
+    }
+
+    /* Bros page (hidden by default) */
+    .bros-page {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100vh;
+      background: url("background2.jpg") no-repeat center center/cover;
+      color: #222;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #444;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+    }
+
+    .bros-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .bro-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .bro-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bro-card h2 {
+      font-size: 24px;
+      margin: 8px 0;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="login-container" id="loginPage">
+    <img src="C:\Users\HP PAVILION\Desktop\brohood\WhatsApp Image 2025-09-27 at 01.54.51_a243f3b1.jpg" alt="Logo">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- Bros Page -->
+  <div class="bros-page" id="brosPage">
+    <header>
+      <h1>Meet the Bros</h1>
+      <p>A quick introduction to the crew</p>
+      <p>
+        Just a bunch of guys who are complete ass hats but are VERY SELECTIVELY social
+        so to the lucky few, congradulations to yall.
+      </p>
+    </header>
+
+    <section class="bros-section" id="brosContainer">
+      <!-- Bros will be loaded here by JavaScript -->
+    </section>
+
+    <footer>
+      <p>🏠 Homebase: The Wagon Crib 
+        P.O. Box 6969,
+        Wakanda, Earth 69069
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Fake login (replace with real validation if needed)
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user && pass) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("brosPage").style.display = "flex";
+      } else {
+        alert("Enter username and password!");
+      }
+    });
+
+    // Bros data (images + intro)
+    const bros = [
+      { name: "Carltex", img:"C:/Users/HP PAVILION/Desktop/brohood/WhatsApp Image 2025-09-27 at 02.25.31_933dde9c.jpg", desc: "The Vybz master and creative with words. Really connected and quite an ass" },
+      { name: "Madrigos", img:"C:/Users/HP PAVILION/Desktop/brohood/WhatsApp Image 2025-09-27 at 02.24.07_0b941207.jpg", desc: "The fun one. Keeps the crew laughing and full of energy and the group planner." },
+      { name: "Nick Wild", img:"C:/Users/HP PAVILION/Desktop/brohood/WhatsApp Image 2025-09-27 at 02.24.40_61a0d77e.jpg", desc: "The proud one and really funone, filled with alot of road rage and the death driver." },
+      { name: "ka Virus", img:"C:/Users/HP PAVILION/Desktop/brohood/WhatsApp Image 2025-09-27 at 02.26.13_676c99c6.jpg", desc: "ladies wine and the yapper, quite fun and possesive with the ladies." }
+    ];
+
+    // Load bros automatically
+    const brosContainer = document.getElementById("brosContainer");
+    bros.forEach(bro => {
+      const card = document.createElement("div");
+      card.className = "bro-card";
+      card.innerHTML = `
+        <img src="${bro.img}" alt="${bro.name}">
+        <h2>${bro.name}</h2>
+        <p>${bro.desc}</p>
+      `;
+      brosContainer.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
+
